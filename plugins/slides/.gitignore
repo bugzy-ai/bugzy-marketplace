@@ -1,0 +1,16 @@
+# Generated files
+slides-images/
+generated_*.png
+presentation/
+thumbnails/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local settings
+.claude/*.local.md

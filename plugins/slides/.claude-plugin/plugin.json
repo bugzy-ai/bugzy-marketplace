@@ -1,0 +1,13 @@
+{
+  "name": "slides",
+  "version": "0.1.0",
+  "description": "Create professional presentations with AI-generated images and best practices guidance",
+  "author": {
+    "name": "Milko Slavov",
+    "email": "milko.slavov@gmail.com"
+  },
+  "homepage": "https://github.com/bugzy-ai/bugzy-marketplace",
+  "repository": "https://github.com/bugzy-ai/bugzy-marketplace",
+  "license": "MIT",
+  "keywords": ["slides", "presentations", "pptx", "pdf", "image-generation", "gemini", "ai-images"]
+}
