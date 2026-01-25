@@ -43,6 +43,8 @@ ${CLAUDE_PLUGIN_ROOT}/skills/slide-image/scripts/generate.py "your prompt" [opti
 | `--output`, `-o` | Output file path | `./generated_TIMESTAMP.png` |
 | `--reference`, `-r` | Reference image(s) for style consistency | - |
 | `--aspect-ratio` | `1:1`, `16:9`, `9:16`, `4:3`, `3:4` | `16:9` |
+| `--require-reference` | Fail if no reference provided (use for non-anchor images) | `false` |
+| `--skip-aspect-validation` | Skip post-generation aspect ratio check | `false` |
 
 ## Slide-Specific Prompting Guidelines
 
@@ -90,6 +92,89 @@ ${CLAUDE_PLUGIN_ROOT}/skills/slide-image/scripts/generate.py "your prompt" [opti
 2. **Specify color schemes** matching your presentation theme
 3. **Include mood descriptors**: "professional", "modern", "minimal", "vibrant"
 4. **Mention "presentation-ready"** to get clean, uncluttered outputs
+
+---
+
+## Mandatory Style Chain
+
+**All images in a presentation MUST follow the style chain to ensure visual consistency.**
+
+### The Style Anchor
+
+The first generated image becomes the **style anchor**. This image:
+- Defines the visual tone for the entire presentation
+- Is generated WITHOUT a reference image
+- Should have the most detailed, style-defining prompt
+- Is typically the title slide background
+
+### The Style Chain Rule
+
+```
+┌─────────────────┐
+│  Style Anchor   │ ← Generated first, no reference
+│  (Slide 1 BG)   │
+└────────┬────────┘
+         │ -r flag
+         ▼
+┌─────────────────┐
+│  All Other      │ ← MUST use --require-reference
+│  Images         │ ← MUST reference style anchor
+└─────────────────┘
+```
+
+### Generation Order
+
+1. **First: Generate style anchor**
+   ```bash
+   ./generate.py "Abstract blue gradient with geometric patterns, professional, modern" \
+     --aspect-ratio 16:9 \
+     -o ./slides-images/slide-01-bg.png
+   ```
+
+2. **Then: ALL other images with reference**
+   ```bash
+   ./generate.py "Team collaboration illustration, maintaining consistent style" \
+     --require-reference \
+     -r ./slides-images/slide-01-bg.png \
+     --aspect-ratio 16:9 \
+     -o ./slides-images/slide-03-hero.png
+   ```
+
+### Prompt Enhancement for Referenced Images
+
+When generating images that reference the style anchor, enhance prompts with:
+- "maintaining consistent style with reference"
+- "matching the visual tone of the reference"
+- "using similar color palette and aesthetic"
+
+Example:
+```
+# Instead of:
+"Modern team collaboration illustration"
+
+# Use:
+"Modern team collaboration illustration, maintaining consistent style with reference, using similar color palette and aesthetic"
+```
+
+### Why This Matters
+
+Without the style chain:
+- Each image has independent style → jarring visual experience
+- Colors may clash across slides
+- Inconsistent rendering styles (flat vs 3D, minimal vs detailed)
+
+With the style chain:
+- Cohesive visual language throughout
+- Harmonious color palette
+- Consistent artistic style
+
+### Validation
+
+Before using an image, verify:
+- [ ] Style anchor was generated first (no reference)
+- [ ] This image used `--require-reference` flag
+- [ ] Reference points to style anchor path
+- [ ] Aspect ratio matches specification (default 16:9)
 
 ### Example Workflow
 

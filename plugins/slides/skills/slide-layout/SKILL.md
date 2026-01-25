@@ -27,6 +27,133 @@ Guide the eye through content in order of importance:
 - **Breathing room**: Space between elements = readability
 - **Don't fill every corner**: Empty space is a design choice
 
+## Image-First Layouts (Recommended)
+
+**Prefer these layouts for visual impact and engagement.** They prioritize imagery over text-heavy slides.
+
+### Hero Image Left (60/40)
+```
+┌─────────────────────────────────┐
+│ Headline                        │
+├───────────────────┬─────────────┤
+│                   │             │
+│                   │  • Point 1  │
+│   HERO IMAGE      │  • Point 2  │
+│   (60% width)     │  • Point 3  │
+│                   │             │
+└───────────────────┴─────────────┘
+```
+**Use for**: Feature showcases, product demos, case studies
+**Image type**: `hero`
+**Ratio**: 60% image / 40% text
+
+### Hero Image Right (40/60)
+```
+┌─────────────────────────────────┐
+│ Headline                        │
+├─────────────┬───────────────────┤
+│             │                   │
+│  • Point 1  │                   │
+│  • Point 2  │   HERO IMAGE      │
+│  • Point 3  │   (60% width)     │
+│             │                   │
+└─────────────┴───────────────────┘
+```
+**Use for**: Explaining concepts, problem/solution, testimonials with photos
+**Image type**: `hero`
+**Ratio**: 40% text / 60% image
+
+### Full-Width Image Strip
+```
+┌─────────────────────────────────┐
+│ Headline                        │
+├─────────────────────────────────┤
+│░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░│
+│░░░░░░ FULL-WIDTH IMAGE ░░░░░░░░░│
+│░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░│
+├─────────────────────────────────┤
+│ Supporting text or bullets      │
+└─────────────────────────────────┘
+```
+**Use for**: Panoramic visuals, team photos, process flows
+**Image type**: `hero` or `illustration`
+**Ratio**: Image spans full width, ~40% of content height
+
+### Full-Bleed Background with Overlay
+```
+┌─────────────────────────────────┐
+│░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░│
+│░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░│
+│░░░░ HEADLINE ON IMAGE ░░░░░░░░░░│
+│░░░░ Subtitle or key point ░░░░░░│
+│░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░│
+│░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░│
+└─────────────────────────────────┘
+```
+**Use for**: Title slides, section dividers, emotional impact, quotes
+**Image type**: `background`
+**Text**: Use dark overlay or light text shadow for readability
+
+### Split Screen (50/50 with Full-Height Image)
+```
+┌────────────────┬────────────────┐
+│                │                │
+│                │   HEADLINE     │
+│   FULL-HEIGHT  │                │
+│   IMAGE        │   • Point 1    │
+│                │   • Point 2    │
+│                │   • Point 3    │
+│                │                │
+└────────────────┴────────────────┘
+```
+**Use for**: Before/after, contrast, problem/solution
+**Image type**: `hero`
+**Ratio**: True 50/50 split, no header
+
+### Three-Image Row
+```
+┌─────────────────────────────────┐
+│ Headline                        │
+├──────────┬──────────┬───────────┤
+│          │          │           │
+│  IMAGE 1 │  IMAGE 2 │  IMAGE 3  │
+│          │          │           │
+├──────────┼──────────┼───────────┤
+│ Caption  │ Caption  │  Caption  │
+└──────────┴──────────┴───────────┘
+```
+**Use for**: Process steps, team members, feature comparison
+**Image type**: `illustration` or `icon`
+**Ratio**: Equal width columns
+
+---
+
+## Layout-to-Image-Type Mapping
+
+Select the appropriate image type based on your chosen layout:
+
+| Layout | Primary Image Type | Secondary Type | Aspect Ratio |
+|--------|-------------------|----------------|--------------|
+| Hero Image Left (60/40) | `hero` | - | 16:9 or 4:3 |
+| Hero Image Right (40/60) | `hero` | - | 16:9 or 4:3 |
+| Full-Width Strip | `hero` | `illustration` | 16:9 (wide) |
+| Full-Bleed Background | `background` | - | 16:9 |
+| Split Screen (50/50) | `hero` | - | 9:16 or 1:1 |
+| Three-Image Row | `illustration` | `icon` | 1:1 or 4:3 |
+| Title Only | `background` | - | 16:9 |
+| Image + Text | `hero` | `illustration` | 16:9 or 4:3 |
+
+### Image Type Definitions
+
+| Type | Size | Purpose | Typical Content |
+|------|------|---------|-----------------|
+| `background` | Full slide | Ambient/decorative | Gradients, patterns, abstract |
+| `hero` | 50-70% of slide | Main visual focus | Photos, illustrations, diagrams |
+| `illustration` | 30-50% of slide | Explanatory | Concepts, processes, icons |
+| `icon` | 10-15% of slide | Symbolic | Simple shapes, logos |
+
+---
+
 ## Common Layout Patterns
 
 ### Title Only
