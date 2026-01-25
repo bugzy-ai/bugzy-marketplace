@@ -1,16 +1,18 @@
 {
   "name": "bugzy-marketplace",
-  "description": "Official Bugzy plugin marketplace for Claude Code",
-  "version": "0.1.0",
-  "author": {
+  "owner": {
     "name": "Milko Slavov",
-    "email": "milko.slavov@gmail.com"
+    "email": "milko@bugzy.ai"
+  },
+  "metadata": {
+    "description": "Official Bugzy plugin marketplace for Claude Code",
+    "version": "0.1.0"
   },
   "homepage": "https://github.com/bugzy-ai/bugzy-marketplace",
   "plugins": [
     {
       "name": "slides",
-      "path": "plugins/slides",
+      "source": "./plugins/slides",
       "description": "Create professional presentations with AI-generated images and best practices guidance"
     }
   ]
