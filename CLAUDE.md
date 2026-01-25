@@ -118,3 +118,10 @@ Skills auto-trigger based on user input context - no manual invocation needed.
 
 - Author email: milko.slavov@gmail.com (for Vercel/GitHub author matching)
 - Repository: github.com/bugzy-ai/bugzy-marketplace
+
+## Version Management
+
+After making changes to any plugin, always bump its version:
+- Update `plugins/<plugin-name>/.claude-plugin/plugin.json` version field
+- Update `.claude-plugin/marketplace.json` metadata.version field
+- Use semantic versioning: patch (0.1.1) for fixes, minor (0.2.0) for features, major (1.0.0) for breaking changes
